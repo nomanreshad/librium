@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librium — Modern Library Management System</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/books.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="library" class="logo-icon"></i>
+                    <span>Librium</span>
+                </div>
+                <button class="mobile-close" id="sidebar-close" aria-label="Close menu">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="books.html" class="nav-item" data-view="books">
+                    <i data-lucide="book-open"></i>
+                    <span>Books</span>
+                </a>
+                <a href="members.html" class="nav-item" data-view="members">
+                    <i data-lucide="users"></i>
+                    <span>Members</span>
+                </a>
+                <a href="issue.html" class="nav-item" data-view="issue">
+                    <i data-lucide="log-out"></i>
+                    <span>Issue Book</span>
+                </a>
+                <a href="return.html" class="nav-item" data-view="return" class="nav-item active">
+                    <i data-lucide="log-in"></i>
+                    <span>Return Book</span>
+                </a>
+                <a href="categories.html" class="nav-item" data-view="categories">
+                    <i data-lucide="tags"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="reports.html" class="nav-item" data-view="reports">
+                    <i data-lucide="pie-chart"></i>
+                    <span>Reports</span>
+                </a>
+                <div class="nav-spacer"></div>
+                <a href="settings.html" class="nav-item" data-view="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="sidebar-toggle" aria-label="Open menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <h1 class="page-title" id="page-title">Return Book</h1>
+                </div>
+
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" placeholder="Search books, members...">
+                    </div>
+                    <button class="icon-btn notification-btn" aria-label="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="badge-dot"></span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4F46E5&color=fff"
+                            alt="User profile" class="avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Area -->
+            <main class="main-content" id="main-content">
+
+    <div class="page-header">
+        <h2>Return Book</h2>
+        </div >
+
+    <div class="card" style="padding: 0;">
+        <div class="table-container" style="box-shadow: none; border: none;">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Book Details</th>
+                        <th>Issued To</th>
+                        <th>Issue Date</th>
+                        <th>Return Date</th>
+                        <th style="text-align: right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="book-cell">
+                                <div class="book-cover" style="background-color: var(--clr-primary); color: white;">
+                                    AH
+                                </div>
+                                <div>
+                                    <strong>Atomic Habits</strong>
+                                    <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">James Clear</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div><strong>John Doe</strong></div>
+                            <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">LIB-2023-0142</div>
+                        </td>
+                        <td>Oct 15, 2023</td>
+                        <td><span style="color: var(--clr-text-main);">Oct 29, 2023</span></td>
+                        <td style="text-align: right">
+                            <button class="btn btn-primary" onclick="alert('Book returned successfully!')">
+                                <i data-lucide="log-in" width="16" height="16"></i> Return
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="book-cell">
+                                <div class="book-cover">
+                                    <i data-lucide="image" width="20" height="20"></i>
+                                </div>
+                                <div>
+                                    <strong>Design Patterns</strong>
+                                    <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">Erich Gamma</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div><strong>Emma Wilson</strong></div>
+                            <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">LIB-2021-0421</div>
+                        </td>
+                        <td>Sep 28, 2023</td>
+                        <td><span style="color: var(--clr-danger); font-weight: 500;">Oct 12, 2023 (Overdue)</span></td>
+                        <td style="text-align: right">
+                            <button class="btn btn-primary" onclick="alert('Book returned! Late fee applied.')">
+                                <i data-lucide="log-in" width="16" height="16"></i> Return
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="book-cell">
+                                <div class="book-cover">
+                                    <i data-lucide="image" width="20" height="20"></i>
+                                </div>
+                                <div>
+                                    <strong>The Pragmatic Programmer</strong>
+                                    <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">David Thomas</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div><strong>Michael Lee</strong></div>
+                            <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">LIB-2022-1105</div>
+                        </td>
+                        <td>Oct 20, 2023</td>
+                        <td><span style="color: var(--clr-text-main);">Nov 03, 2023</span></td>
+                        <td style="text-align: right">
+                            <button class="btn btn-primary" onclick="alert('Book returned successfully!')">
+                                <i data-lucide="log-in" width="16" height="16"></i> Return
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script src="data/dummy-data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/return.js"></script>
+</body>
+
+</html>

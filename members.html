@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librium — Modern Library Management System</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="library" class="logo-icon"></i>
+                    <span>Librium</span>
+                </div>
+                <button class="mobile-close" id="sidebar-close" aria-label="Close menu">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="books.html" class="nav-item" data-view="books">
+                    <i data-lucide="book-open"></i>
+                    <span>Books</span>
+                </a>
+                <a href="members.html" class="nav-item" data-view="members" class="nav-item active">
+                    <i data-lucide="users"></i>
+                    <span>Members</span>
+                </a>
+                <a href="issue.html" class="nav-item" data-view="issue">
+                    <i data-lucide="log-out"></i>
+                    <span>Issue Book</span>
+                </a>
+                <a href="return.html" class="nav-item" data-view="return">
+                    <i data-lucide="log-in"></i>
+                    <span>Return Book</span>
+                </a>
+                <a href="categories.html" class="nav-item" data-view="categories">
+                    <i data-lucide="tags"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="reports.html" class="nav-item" data-view="reports">
+                    <i data-lucide="pie-chart"></i>
+                    <span>Reports</span>
+                </a>
+                <div class="nav-spacer"></div>
+                <a href="settings.html" class="nav-item" data-view="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="sidebar-toggle" aria-label="Open menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <h1 class="page-title" id="page-title">Members</h1>
+                </div>
+
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" placeholder="Search books, members...">
+                    </div>
+                    <button class="icon-btn notification-btn" aria-label="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="badge-dot"></span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4F46E5&color=fff"
+                            alt="User profile" class="avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Area -->
+            <main class="main-content" id="main-content">
+
+                <div class="page-header">
+                    <h2>Library Members</h2>
+                    <button class="btn btn-primary">
+                        <i data-lucide="plus" width="18" height="18"></i> Add New Member
+                    </button>
+                </div>
+
+                <div class="card" style="padding: 0;">
+                    <div class="table-container" style="box-shadow: none; border: none;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Member Details</th>
+                                    <th>Contact Info</th>
+                                    <th>Books Borrowed</th>
+                                    <th>Status</th>
+                                    <th style="text-align: right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=random"
+                                                alt="John Doe" class="avatar">
+                                            <div>
+                                                <strong>John Doe</strong>
+                                                <div
+                                                    style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">
+                                                    ID: LIB-2023-0142</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>john.doe@example.com</div>
+                                        <div
+                                            style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">
+                                            (555) 123-4567</div>
+                                    </td>
+                                    <td><strong>2</strong> / 5 allowed</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <div class="table-actions" style="justify-content: flex-end">
+                                            <button class="action-btn" aria-label="View"><i data-lucide="eye" width="18"
+                                                    height="18"></i></button>
+                                            <button class="action-btn" aria-label="Edit"><i data-lucide="edit-2"
+                                                    width="18" height="18"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                            <img src="https://ui-avatars.com/api/?name=Sara+Smith&background=random"
+                                                alt="Sara Smith" class="avatar">
+                                            <div>
+                                                <strong>Sara Smith</strong>
+                                                <div
+                                                    style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">
+                                                    ID: LIB-2023-0891</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>sara.smith@example.com</div>
+                                        <div
+                                            style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">
+                                            (555) 987-6543</div>
+                                    </td>
+                                    <td><strong>0</strong> / 5 allowed</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <div class="table-actions" style="justify-content: flex-end">
+                                            <button class="action-btn" aria-label="View"><i data-lucide="eye" width="18"
+                                                    height="18"></i></button>
+                                            <button class="action-btn" aria-label="Edit"><i data-lucide="edit-2"
+                                                    width="18" height="18"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                            <img src="https://ui-avatars.com/api/?name=Michael+Lee&background=random"
+                                                alt="Michael Lee" class="avatar">
+                                            <div>
+                                                <strong>Michael Lee</strong>
+                                                <div
+                                                    style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">
+                                                    ID: LIB-2022-1105</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div>m.lee@example.com</div>
+                                        <div
+                                            style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">
+                                            (555) 456-7890</div>
+                                    </td>
+                                    <td><strong>5</strong> / 5 allowed <i data-lucide="alert-circle" width="14"
+                                            height="14" style="color: var(--clr-warning); vertical-align: middle;"></i>
+                                    </td>
+                                    <td><span class="badge badge-danger">Suspended</span></td>
+                                    <td>
+                                        <div class="table-actions" style="justify-content: flex-end">
+                                            <button class="action-btn" aria-label="View"><i data-lucide="eye" width="18"
+                                                    height="18"></i></button>
+                                            <button class="action-btn" aria-label="Edit"><i data-lucide="edit-2"
+                                                    width="18" height="18"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script src="data/dummy-data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/members.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librium — Modern Library Management System</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/books.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="library" class="logo-icon"></i>
+                    <span>Librium</span>
+                </div>
+                <button class="mobile-close" id="sidebar-close" aria-label="Close menu">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="books.html" class="nav-item" data-view="books" class="nav-item active">
+                    <i data-lucide="book-open"></i>
+                    <span>Books</span>
+                </a>
+                <a href="members.html" class="nav-item" data-view="members">
+                    <i data-lucide="users"></i>
+                    <span>Members</span>
+                </a>
+                <a href="issue.html" class="nav-item" data-view="issue">
+                    <i data-lucide="log-out"></i>
+                    <span>Issue Book</span>
+                </a>
+                <a href="return.html" class="nav-item" data-view="return">
+                    <i data-lucide="log-in"></i>
+                    <span>Return Book</span>
+                </a>
+                <a href="categories.html" class="nav-item" data-view="categories">
+                    <i data-lucide="tags"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="reports.html" class="nav-item" data-view="reports">
+                    <i data-lucide="pie-chart"></i>
+                    <span>Reports</span>
+                </a>
+                <div class="nav-spacer"></div>
+                <a href="settings.html" class="nav-item" data-view="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="sidebar-toggle" aria-label="Open menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <h1 class="page-title" id="page-title">Books</h1>
+                </div>
+
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" placeholder="Search books, members...">
+                    </div>
+                    <button class="icon-btn notification-btn" aria-label="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="badge-dot"></span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4F46E5&color=fff"
+                            alt="User profile" class="avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Area -->
+            <main class="main-content" id="main-content">
+
+                <div class="page-header">
+                    <h2>Book Catalog</h2>
+                    <button class="btn btn-primary">
+                        <i data-lucide="plus" width="18" height="18"></i> Add New Book
+                    </button>
+                </div>
+
+                <div class="card" style="padding: 0;">
+                    <div class="table-container" style="box-shadow: none; border: none;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Book Details</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th style="text-align: right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="book-cell">
+                                            <div class="book-cover">
+                                                <i data-lucide="image" width="20" height="20"></i>
+                                            </div>
+                                            <div>
+                                                <strong>The Pragmatic Programmer</strong>
+                                                <div
+                                                    style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">
+                                                    ISBN: 978-0135957059</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>David Thomas, Andrew Hunt</td>
+                                    <td>Programming</td>
+                                    <td><span class="badge badge-success">Available</span></td>
+                                    <td>
+                                        <div class="table-actions" style="justify-content: flex-end">
+                                            <button class="action-btn" aria-label="View"><i data-lucide="eye" width="18"
+                                                    height="18"></i></button>
+                                            <button class="action-btn" aria-label="Edit"><i data-lucide="edit-2"
+                                                    width="18" height="18"></i></button>
+                                            <button class="action-btn delete" aria-label="Delete"><i
+                                                    data-lucide="trash-2" width="18" height="18"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="book-cell">
+                                            <div class="book-cover"
+                                                style="background-color: var(--clr-primary); color: white;">
+                                                AH
+                                            </div>
+                                            <div>
+                                                <strong>Atomic Habits</strong>
+                                                <div
+                                                    style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">
+                                                    ISBN: 978-0735211292</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>James Clear</td>
+                                    <td>Self-Help</td>
+                                    <td><span class="badge badge-danger">Issued</span></td>
+                                    <td>
+                                        <div class="table-actions" style="justify-content: flex-end">
+                                            <button class="action-btn" aria-label="View"><i data-lucide="eye" width="18"
+                                                    height="18"></i></button>
+                                            <button class="action-btn" aria-label="Edit"><i data-lucide="edit-2"
+                                                    width="18" height="18"></i></button>
+                                            <button class="action-btn delete" aria-label="Delete"><i
+                                                    data-lucide="trash-2" width="18" height="18"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="book-cell">
+                                            <div class="book-cover">
+                                                <i data-lucide="image" width="20" height="20"></i>
+                                            </div>
+                                            <div>
+                                                <strong>Clean Code</strong>
+                                                <div
+                                                    style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">
+                                                    ISBN: 978-0132350884</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Robert C. Martin</td>
+                                    <td>Programming</td>
+                                    <td><span class="badge badge-success">Available</span></td>
+                                    <td>
+                                        <div class="table-actions" style="justify-content: flex-end">
+                                            <button class="action-btn" aria-label="View"><i data-lucide="eye" width="18"
+                                                    height="18"></i></button>
+                                            <button class="action-btn" aria-label="Edit"><i data-lucide="edit-2"
+                                                    width="18" height="18"></i></button>
+                                            <button class="action-btn delete" aria-label="Delete"><i
+                                                    data-lucide="trash-2" width="18" height="18"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script src="data/dummy-data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/books.js"></script>
+</body>
+
+</html>

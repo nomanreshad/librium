@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librium — Modern Library Management System</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="library" class="logo-icon"></i>
+                    <span>Librium</span>
+                </div>
+                <button class="mobile-close" id="sidebar-close" aria-label="Close menu">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" data-view="dashboard" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="books.html" class="nav-item" data-view="books">
+                    <i data-lucide="book-open"></i>
+                    <span>Books</span>
+                </a>
+                <a href="members.html" class="nav-item" data-view="members">
+                    <i data-lucide="users"></i>
+                    <span>Members</span>
+                </a>
+                <a href="issue.html" class="nav-item" data-view="issue">
+                    <i data-lucide="log-out"></i>
+                    <span>Issue Book</span>
+                </a>
+                <a href="return.html" class="nav-item" data-view="return">
+                    <i data-lucide="log-in"></i>
+                    <span>Return Book</span>
+                </a>
+                <a href="categories.html" class="nav-item" data-view="categories">
+                    <i data-lucide="tags"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="reports.html" class="nav-item" data-view="reports">
+                    <i data-lucide="pie-chart"></i>
+                    <span>Reports</span>
+                </a>
+                <div class="nav-spacer"></div>
+                <a href="settings.html" class="nav-item" data-view="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="sidebar-toggle" aria-label="Open menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <h1 class="page-title" id="page-title">Dashboard</h1>
+                </div>
+
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" placeholder="Search books, members...">
+                    </div>
+                    <button class="icon-btn notification-btn" aria-label="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="badge-dot"></span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4F46E5&color=fff"
+                            alt="User profile" class="avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Area -->
+            <main class="main-content" id="main-content">
+
+        <div class="dashboard-grid">
+            <div class="card summary-card">
+                <div class="summary-icon">
+                    <i data-lucide="book" width="24" height="24"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Total Books</h3>
+                    <div class="value">12,450</div>
+                </div>
+            </div>
+            
+            <div class="card summary-card">
+                <div class="summary-icon purple">
+                    <i data-lucide="users" width="24" height="24"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Total Members</h3>
+                    <div class="value">3,120</div>
+                </div>
+            </div>
+            
+            <div class="card summary-card">
+                <div class="summary-icon amber">
+                    <i data-lucide="log-out" width="24" height="24"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Issued Books</h3>
+                    <div class="value">845</div>
+                </div>
+            </div>
+            
+            <div class="card summary-card">
+                <div class="summary-icon green">
+                    <i data-lucide="check-circle" width="24" height="24"></i>
+                </div>
+                <div class="summary-info">
+                    <h3>Available Books</h3>
+                    <div class="value">11,605</div>
+                </div>
+            </div>
+        </div >
+        
+        <h2 style="margin-bottom: 1.25rem;">Recent Activity</h2>
+        <div class="card">
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-dot" style="background-color: var(--clr-secondary)"></div>
+                    <div class="activity-content">
+                        <p><strong>John Doe</strong> borrowed "Atomic Habits" by James Clear</p>
+                        <span>2 hours ago</span>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-dot" style="background-color: var(--clr-success)"></div>
+                    <div class="activity-content">
+                        <p><strong>Sara Smith</strong> returned "Clean Code" by Robert C. Martin</p>
+                        <span>4 hours ago</span>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-dot"></div>
+                    <div class="activity-content">
+                        <p><strong>Michael Lee</strong> reserved "The Pragmatic Programmer"</p>
+                        <span>Yesterday at 4:30 PM</span>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-dot" style="background-color: var(--clr-warning)"></div>
+                    <div class="activity-content">
+                        <p><strong>Emma Wilson</strong> overdue notice sent for "Design Patterns"</p>
+                        <span>Yesterday at 10:15 AM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script src="data/dummy-data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

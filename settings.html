@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librium — Modern Library Management System</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/forms.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="library" class="logo-icon"></i>
+                    <span>Librium</span>
+                </div>
+                <button class="mobile-close" id="sidebar-close" aria-label="Close menu">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="books.html" class="nav-item" data-view="books">
+                    <i data-lucide="book-open"></i>
+                    <span>Books</span>
+                </a>
+                <a href="members.html" class="nav-item" data-view="members">
+                    <i data-lucide="users"></i>
+                    <span>Members</span>
+                </a>
+                <a href="issue.html" class="nav-item" data-view="issue">
+                    <i data-lucide="log-out"></i>
+                    <span>Issue Book</span>
+                </a>
+                <a href="return.html" class="nav-item" data-view="return">
+                    <i data-lucide="log-in"></i>
+                    <span>Return Book</span>
+                </a>
+                <a href="categories.html" class="nav-item" data-view="categories">
+                    <i data-lucide="tags"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="reports.html" class="nav-item" data-view="reports">
+                    <i data-lucide="pie-chart"></i>
+                    <span>Reports</span>
+                </a>
+                <div class="nav-spacer"></div>
+                <a href="settings.html" class="nav-item" data-view="settings" class="nav-item active">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="sidebar-toggle" aria-label="Open menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <h1 class="page-title" id="page-title">Settings</h1>
+                </div>
+
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" placeholder="Search books, members...">
+                    </div>
+                    <button class="icon-btn notification-btn" aria-label="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="badge-dot"></span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4F46E5&color=fff"
+                            alt="User profile" class="avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Area -->
+            <main class="main-content" id="main-content">
+
+        <div class="page-header">
+            <h2>Settings</h2>
+            <div class="table-actions">
+                <button class="btn btn-secondary">Cancel</button>
+                <button class="btn btn-primary" onclick="alert('Settings saved successfully!')">
+                    <i data-lucide="save" width="18" height="18"></i> Save Changes
+                </button>
+            </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 800px;">
+            <!-- Profile Settings -->
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i data-lucide="user" width="20" height="20" style="color: var(--clr-primary);"></i> Profile Settings
+                </h3>
+                
+                <div style="display: flex; gap: 2rem; align-items: flex-start; margin-bottom: 1.5rem;">
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4F46E5&color=fff&size=100" alt="Profile avatar" style="border-radius: var(--radius-full); box-shadow: var(--shadow-sm);">
+                        <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.375rem 0.75rem;">Change Avatar</button>
+                    </div>
+                    
+                    <div style="flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="first-name">First Name</label>
+                            <input type="text" class="form-input" id="first-name" value="Admin">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label" for="last-name">Last Name</label>
+                            <input type="text" class="form-input" id="last-name" value="User">
+                        </div>
+                        <div class="form-group" style="grid-column: span 2; margin-bottom: 0;">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input type="email" class="form-input" id="email" value="admin@librium.school">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Library Preferences -->
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i data-lucide="sliders" width="20" height="20" style="color: var(--clr-secondary);"></i> Library Preferences
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="currency">Currency format (for fines)</label>
+                        <select class="form-select" id="currency">
+                            <option value="usd">USD ($)</option>
+                            <option value="eur">EUR (€)</option>
+                            <option value="gbp">GBP (£)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="fine-rate">Daily Fine Rate</label>
+                        <div style="position: relative;">
+                            <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--clr-text-muted);">$</span>
+                            <input type="number" class="form-input" id="fine-rate" value="0.50" step="0.10" style="padding-left: 2rem;">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="borrow-limit">Max Books per Member</label>
+                        <input type="number" class="form-input" id="borrow-limit" value="5" min="1" max="20">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="borrow-days">Default Borrow Duration (Days)</label>
+                        <input type="number" class="form-input" id="borrow-days" value="14" min="1" max="90">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i data-lucide="lock" width="20" height="20" style="color: var(--clr-danger);"></i> Security Settings
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="current-password">Current Password</label>
+                        <input type="password" class="form-input" id="current-password" placeholder="Enter current password">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="new-password">New Password</label>
+                        <input type="password" class="form-input" id="new-password" placeholder="Create new password">
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                        <button class="btn btn-secondary">Update Password</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+            </main>
+        </div>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script src="data/dummy-data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+
+</html>

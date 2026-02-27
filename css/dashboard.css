@@ -1,0 +1,90 @@
+/* Dashboard Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.summary-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background-color: var(--clr-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.summary-icon.purple {
+    background-color: var(--clr-secondary);
+}
+
+.summary-icon.green {
+    background-color: var(--clr-success);
+}
+
+.summary-icon.amber {
+    background-color: var(--clr-warning);
+}
+
+.summary-info h3 {
+    font-size: 0.875rem;
+    color: var(--clr-text-muted);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.summary-info .value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--clr-text-main);
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.activity-dot {
+    margin-top: 0.375rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--clr-primary);
+    flex-shrink: 0;
+}
+
+.activity-content p {
+    font-size: 0.875rem;
+    color: var(--clr-text-main);
+    margin-bottom: 0.25rem;
+}
+
+.activity-content span {
+    font-size: 0.75rem;
+    color: var(--clr-text-light);
+}
+
