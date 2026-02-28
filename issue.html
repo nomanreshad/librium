@@ -9,10 +9,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/forms.css">
+    <script src="js/auth.js"></script>
 </head>
 
 <body>
@@ -63,6 +65,10 @@
                     <i data-lucide="settings"></i>
                     <span>Settings</span>
                 </a>
+                <a href="#" class="nav-item" data-auth="logout" style="margin-top: 0.5rem; color: var(--clr-danger);">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
             </nav>
         </aside>
 
@@ -101,7 +107,7 @@
                 </div>
 
                 <div class="card" style="max-width: 600px;">
-                    <form onsubmit="event.preventDefault(); alert('Book issued successfully!');">
+                    <form id="issue-form">
                         <div class="form-group">
                             <label class="form-label" for="member-select">Select Member</label>
                             <select class="form-select" id="member-select" required>
@@ -150,7 +156,6 @@
     <!-- Overlay for mobile sidebar -->
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-    <script src="data/dummy-data.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/issue.js"></script>

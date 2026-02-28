@@ -9,10 +9,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/books.css">
+    <script src="js/auth.js"></script>
 </head>
 
 <body>
@@ -63,6 +65,10 @@
                     <i data-lucide="settings"></i>
                     <span>Settings</span>
                 </a>
+                <a href="#" class="nav-item" data-auth="logout" style="margin-top: 0.5rem; color: var(--clr-danger);">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
             </nav>
         </aside>
 
@@ -96,99 +102,27 @@
             <!-- Dynamic Content Area -->
             <main class="main-content" id="main-content">
 
-    <div class="page-header">
-        <h2>Return Book</h2>
-        </div >
+                <div class="page-header">
+                    <h2>Return Book</h2>
+                </div>
 
-    <div class="card" style="padding: 0;">
-        <div class="table-container" style="box-shadow: none; border: none;">
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Book Details</th>
-                        <th>Issued To</th>
-                        <th>Issue Date</th>
-                        <th>Return Date</th>
-                        <th style="text-align: right">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <div class="book-cell">
-                                <div class="book-cover" style="background-color: var(--clr-primary); color: white;">
-                                    AH
-                                </div>
-                                <div>
-                                    <strong>Atomic Habits</strong>
-                                    <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">James Clear</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td>
-                            <div><strong>John Doe</strong></div>
-                            <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">LIB-2023-0142</div>
-                        </td>
-                        <td>Oct 15, 2023</td>
-                        <td><span style="color: var(--clr-text-main);">Oct 29, 2023</span></td>
-                        <td style="text-align: right">
-                            <button class="btn btn-primary" onclick="alert('Book returned successfully!')">
-                                <i data-lucide="log-in" width="16" height="16"></i> Return
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="book-cell">
-                                <div class="book-cover">
-                                    <i data-lucide="image" width="20" height="20"></i>
-                                </div>
-                                <div>
-                                    <strong>Design Patterns</strong>
-                                    <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">Erich Gamma</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td>
-                            <div><strong>Emma Wilson</strong></div>
-                            <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">LIB-2021-0421</div>
-                        </td>
-                        <td>Sep 28, 2023</td>
-                        <td><span style="color: var(--clr-danger); font-weight: 500;">Oct 12, 2023 (Overdue)</span></td>
-                        <td style="text-align: right">
-                            <button class="btn btn-primary" onclick="alert('Book returned! Late fee applied.')">
-                                <i data-lucide="log-in" width="16" height="16"></i> Return
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="book-cell">
-                                <div class="book-cover">
-                                    <i data-lucide="image" width="20" height="20"></i>
-                                </div>
-                                <div>
-                                    <strong>The Pragmatic Programmer</strong>
-                                    <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">David Thomas</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td>
-                            <div><strong>Michael Lee</strong></div>
-                            <div style="font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 0.125rem;">LIB-2022-1105</div>
-                        </td>
-                        <td>Oct 20, 2023</td>
-                        <td><span style="color: var(--clr-text-main);">Nov 03, 2023</span></td>
-                        <td style="text-align: right">
-                            <button class="btn btn-primary" onclick="alert('Book returned successfully!')">
-                                <i data-lucide="log-in" width="16" height="16"></i> Return
-                            </button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+                <div class="card" style="padding: 0;">
+                    <div class="table-container" style="box-shadow: none; border: none;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Book Details</th>
+                                    <th>Issued To</th>
+                                    <th>Issue Date</th>
+                                    <th>Return Date</th>
+                                    <th style="text-align: right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
 
             </main>
         </div>
@@ -197,7 +131,6 @@
     <!-- Overlay for mobile sidebar -->
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-    <script src="data/dummy-data.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/return.js"></script>

@@ -9,10 +9,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/auth.js"></script>
 </head>
 
 <body>
@@ -63,6 +65,10 @@
                     <i data-lucide="settings"></i>
                     <span>Settings</span>
                 </a>
+                <a href="#" class="nav-item" data-auth="logout" style="margin-top: 0.5rem; color: var(--clr-danger);">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </a>
             </nav>
         </aside>
 
@@ -96,84 +102,84 @@
             <!-- Dynamic Content Area -->
             <main class="main-content" id="main-content">
 
-        <div class="dashboard-grid">
-            <div class="card summary-card">
-                <div class="summary-icon">
-                    <i data-lucide="book" width="24" height="24"></i>
-                </div>
-                <div class="summary-info">
-                    <h3>Total Books</h3>
-                    <div class="value">12,450</div>
-                </div>
-            </div>
-            
-            <div class="card summary-card">
-                <div class="summary-icon purple">
-                    <i data-lucide="users" width="24" height="24"></i>
-                </div>
-                <div class="summary-info">
-                    <h3>Total Members</h3>
-                    <div class="value">3,120</div>
-                </div>
-            </div>
-            
-            <div class="card summary-card">
-                <div class="summary-icon amber">
-                    <i data-lucide="log-out" width="24" height="24"></i>
-                </div>
-                <div class="summary-info">
-                    <h3>Issued Books</h3>
-                    <div class="value">845</div>
-                </div>
-            </div>
-            
-            <div class="card summary-card">
-                <div class="summary-icon green">
-                    <i data-lucide="check-circle" width="24" height="24"></i>
-                </div>
-                <div class="summary-info">
-                    <h3>Available Books</h3>
-                    <div class="value">11,605</div>
-                </div>
-            </div>
-        </div >
-        
-        <h2 style="margin-bottom: 1.25rem;">Recent Activity</h2>
-        <div class="card">
-            <div class="activity-list">
-                <div class="activity-item">
-                    <div class="activity-dot" style="background-color: var(--clr-secondary)"></div>
-                    <div class="activity-content">
-                        <p><strong>John Doe</strong> borrowed "Atomic Habits" by James Clear</p>
-                        <span>2 hours ago</span>
+                <div class="dashboard-grid">
+                    <div class="card summary-card">
+                        <div class="summary-icon">
+                            <i data-lucide="book" width="24" height="24"></i>
+                        </div>
+                        <div class="summary-info">
+                            <h3>Total Books</h3>
+                            <div class="value">12,450</div>
+                        </div>
+                    </div>
+
+                    <div class="card summary-card">
+                        <div class="summary-icon purple">
+                            <i data-lucide="users" width="24" height="24"></i>
+                        </div>
+                        <div class="summary-info">
+                            <h3>Total Members</h3>
+                            <div class="value">3,120</div>
+                        </div>
+                    </div>
+
+                    <div class="card summary-card">
+                        <div class="summary-icon amber">
+                            <i data-lucide="log-out" width="24" height="24"></i>
+                        </div>
+                        <div class="summary-info">
+                            <h3>Issued Books</h3>
+                            <div class="value">845</div>
+                        </div>
+                    </div>
+
+                    <div class="card summary-card">
+                        <div class="summary-icon green">
+                            <i data-lucide="check-circle" width="24" height="24"></i>
+                        </div>
+                        <div class="summary-info">
+                            <h3>Available Books</h3>
+                            <div class="value">11,605</div>
+                        </div>
                     </div>
                 </div>
-                
-                <div class="activity-item">
-                    <div class="activity-dot" style="background-color: var(--clr-success)"></div>
-                    <div class="activity-content">
-                        <p><strong>Sara Smith</strong> returned "Clean Code" by Robert C. Martin</p>
-                        <span>4 hours ago</span>
+
+                <h2 style="margin-bottom: 1.25rem;">Recent Activity</h2>
+                <div class="card">
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background-color: var(--clr-secondary)"></div>
+                            <div class="activity-content">
+                                <p><strong>John Doe</strong> borrowed "Atomic Habits" by James Clear</p>
+                                <span>2 hours ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background-color: var(--clr-success)"></div>
+                            <div class="activity-content">
+                                <p><strong>Sara Smith</strong> returned "Clean Code" by Robert C. Martin</p>
+                                <span>4 hours ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-dot"></div>
+                            <div class="activity-content">
+                                <p><strong>Michael Lee</strong> reserved "The Pragmatic Programmer"</p>
+                                <span>Yesterday at 4:30 PM</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background-color: var(--clr-warning)"></div>
+                            <div class="activity-content">
+                                <p><strong>Emma Wilson</strong> overdue notice sent for "Design Patterns"</p>
+                                <span>Yesterday at 10:15 AM</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                
-                <div class="activity-item">
-                    <div class="activity-dot"></div>
-                    <div class="activity-content">
-                        <p><strong>Michael Lee</strong> reserved "The Pragmatic Programmer"</p>
-                        <span>Yesterday at 4:30 PM</span>
-                    </div>
-                </div>
-                
-                <div class="activity-item">
-                    <div class="activity-dot" style="background-color: var(--clr-warning)"></div>
-                    <div class="activity-content">
-                        <p><strong>Emma Wilson</strong> overdue notice sent for "Design Patterns"</p>
-                        <span>Yesterday at 10:15 AM</span>
-                    </div>
-                </div>
-            </div>
-        </div>
 
             </main>
         </div>
@@ -182,7 +188,6 @@
     <!-- Overlay for mobile sidebar -->
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-    <script src="data/dummy-data.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/main.js"></script>

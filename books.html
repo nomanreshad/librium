@@ -9,10 +9,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/books.css">
+    <script src="js/auth.js"></script>
 </head>
 
 <body>
@@ -62,6 +64,10 @@
                 <a href="settings.html" class="nav-item" data-view="settings">
                     <i data-lucide="settings"></i>
                     <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" data-auth="logout" style="margin-top: 0.5rem; color: var(--clr-danger);">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
                 </a>
             </nav>
         </aside>
@@ -210,10 +216,95 @@
         </div>
     </div>
 
+    <!-- Add/Edit Book Modal -->
+    <div class="modal-overlay" id="book-modal-overlay">
+        <div class="modal card" style="width: 100%; max-width: 500px;">
+            <div class="modal-header"
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 id="book-modal-title">Add New Book</h3>
+                <button type="button" class="icon-btn" id="close-book-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="book-form">
+                <input type="hidden" id="book-id">
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label class="form-label" for="book-title"
+                        style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Title</label>
+                    <input type="text" class="form-input" id="book-title" required
+                        style="width: 100%; padding: 0.625rem; border: 1px solid var(--clr-border); border-radius: var(--radius-md);">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label class="form-label" for="book-author"
+                        style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Author</label>
+                    <input type="text" class="form-input" id="book-author" required
+                        style="width: 100%; padding: 0.625rem; border: 1px solid var(--clr-border); border-radius: var(--radius-md);">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="book-category"
+                            style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Category</label>
+                        <select class="form-select" id="book-category" required
+                            style="width: 100%; padding: 0.625rem; border: 1px solid var(--clr-border); border-radius: var(--radius-md); background: white;">
+                            <option value="" disabled selected>Select category...</option>
+                            <option value="Programming">Programming</option>
+                            <option value="Self-Help">Self-Help</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Biography">Biography</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="book-status"
+                            style="display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.875rem;">Status</label>
+                        <select class="form-select" id="book-status" required
+                            style="width: 100%; padding: 0.625rem; border: 1px solid var(--clr-border); border-radius: var(--radius-md); background: white;">
+                            <option value="Available">Available</option>
+                            <option value="Issued">Issued</option>
+                        </select>
+                        <p id="book-status-hint"
+                            style="display: none; margin-top: 0.375rem; font-size: 0.75rem; color: var(--clr-warning); font-weight: 500;">
+                            Return the book first to change its status.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+                    <button type="button" class="btn btn-secondary" id="cancel-book-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Book Borrower Details Modal -->
+    <div class="modal-overlay" id="book-borrower-overlay">
+        <div class="modal card" style="width: 100%; max-width: 480px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                <div>
+                    <div
+                        style="font-size: 0.75rem; color: var(--clr-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">
+                        Currently Borrowed By</div>
+                    <h3 id="borrower-book-title" style="margin-bottom: 0.125rem;">Book Title</h3>
+                    <p id="borrower-book-author" style="font-size: 0.875rem; color: var(--clr-text-muted); margin: 0;">
+                    </p>
+                </div>
+                <button type="button" class="icon-btn" id="close-borrower-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div id="borrower-details-content"></div>
+        </div>
+    </div>
+
     <!-- Overlay for mobile sidebar -->
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
-    <script src="data/dummy-data.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/books.js"></script>

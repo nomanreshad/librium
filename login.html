@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Librium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <style>
+        :root {
+            --auth-bg: #f8fafc;
+            --auth-card-bg: #ffffff;
+        }
+
+        body.auth-page {
+            background-color: var(--auth-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 1rem;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            color: var(--clr-primary);
+        }
+
+        .auth-logo i {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--clr-primary), #6366f1);
+            color: white;
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+        }
+
+        .auth-logo span {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--clr-text);
+        }
+
+        .auth-card {
+            background: var(--auth-card-bg);
+            border: 1px solid var(--clr-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .auth-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .auth-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--clr-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--clr-text-muted);
+            font-size: 0.875rem;
+        }
+
+        .auth-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            height: 48px;
+            background: linear-gradient(to right, var(--clr-primary), #6366f1);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .auth-submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+            opacity: 0.95;
+        }
+
+        .auth-submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .auth-footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--clr-text-muted);
+        }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .input-icon-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--clr-text-muted);
+            width: 18px;
+            height: 18px;
+        }
+
+        .input-icon-wrapper .form-input {
+            padding-left: 3rem;
+        }
+
+        .error-message {
+            background-color: #FEF2F2;
+            color: #B91C1C;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid #FEE2E2;
+        }
+
+        .error-message.show {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-logo">
+            <i data-lucide="library"></i>
+            <span>Librium</span>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Welcome back</h2>
+                <p>Please enter your details to sign in</p>
+            </div>
+
+            <div id="login-error" class="error-message">
+                <i data-lucide="alert-circle" width="16" height="16"></i>
+                <span>Invalid username or password.</span>
+            </div>
+
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <div class="input-icon-wrapper">
+                        <i data-lucide="user"></i>
+                        <input type="text" id="username" class="form-input" placeholder="admin" required autofocus>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-icon-wrapper">
+                        <i data-lucide="lock"></i>
+                        <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; cursor: pointer;">
+                        <input type="checkbox" id="remember-me"
+                            style="width: 1rem; height: 1rem; accent-color: var(--clr-primary);">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="forgot-password.html"
+                        style="font-size: 0.875rem; color: var(--clr-primary); text-decoration: none; font-weight: 500;">Forgot
+                        password?</a>
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    Sign In
+                    <i data-lucide="arrow-right" width="18" height="18"></i>
+                </button>
+
+                <div style="margin-top: 1.5rem; text-align: center; font-size: 0.875rem;">
+                    <span style="color: var(--clr-text-muted);">Don't have an account?</span>
+                    <a href="register.html"
+                        style="color: var(--clr-primary); text-decoration: none; font-weight: 600; margin-left: 0.25rem;">Sign
+                        Up</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="auth-footer">
+            &copy; 2026 Librium Library Management. All rights reserved.
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
